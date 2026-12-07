@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tarok štetje</title>
-<meta name="theme-color" content="#0c3a2b">
+<meta name="theme-color" content="#0b3326">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,251 +13,205 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a late-night card table among friends; quick to use, a bit ceremonial.
-   IDEA: the four players are tarok cards dealt onto green felt; the score is the card's numeral.
-   PICTURE: four portrait cards with big Bodoni numerals and radelc circles.
-   COLOUR and TYPE: felt green field, white card stock, black print, tarok red accent. Bodoni Moda + Figtree.
-   LAYOUT: cards on top (2x2 phone, 4 across wide), entry panel below, history table last. */
-:root{color-scheme:dark;--felt:#0c3a2b;--felt2:#0a2f23;--card:#fbfaf6;--ink:#141414;--mut:#6b6b66;--red:#c41e3a;--line:#e4e1d8;--on:#e9f2ec}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#11503b 0%,var(--felt) 45%,var(--felt2) 100%) fixed;color:var(--on);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-html{background:var(--felt2);-webkit-text-size-adjust:100%}
-button,label,.pc{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.wrap{max-width:1100px;margin:0 auto;padding:calc(env(safe-area-inset-top) + clamp(16px,3vw,32px)) calc(env(safe-area-inset-right) + max(4vw,14px)) calc(env(safe-area-inset-bottom) + 60px) calc(env(safe-area-inset-left) + max(4vw,14px))}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-h1{font:800 clamp(32px,6vw,48px)/1.05 'Bodoni Moda',serif;margin:0;letter-spacing:-.01em}
-h1 span{color:#f3c9cf}
-.hd-btns{display:flex;gap:8px;flex-wrap:wrap}
-button{font:600 15px Figtree,sans-serif;cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:1px solid transparent}
+/* VOICE: calm card table, one hand on the phone, zero thinking.
+   IDEA: four tarok cards lying on felt; tapping the red button deals a new hand.
+   PICTURE: the four score cards fill the first screen, numerals in Bodoni.
+   COLOUR and TYPE: felt green, card white, ink black, tarok red. Bodoni Moda + Figtree.
+   LAYOUT: score cards, history list, fixed red button; entry is one bottom sheet. */
+:root{color-scheme:dark;--felt:#0b3326;--card:#fbfaf6;--ink:#141414;--mut:#7a776f;--red:#c41e3a;--line:#e7e3d9;--soft:#f2efe7}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--felt)}
+body{margin:0;background:radial-gradient(130% 70% at 50% -10%,#145a41,var(--felt) 60%) fixed var(--felt);color:#eef4f0;font:16px/1.45 Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+button{font:600 16px Figtree,sans-serif;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 16px;color:inherit;background:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible,input:focus-visible{outline:3px solid #f7d36b;outline-offset:2px}
-.ghost{background:transparent;color:var(--on);border-color:#ffffff40}
-.ghost:hover{background:#ffffff14}
-.players{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,18px)}
-.pc{background:var(--card);color:var(--ink);border-radius:14px;padding:8px 8px 12px;box-shadow:0 1px 0 #fff inset,0 10px 24px #0007,0 2px 4px #0005;text-align:center;position:relative}
-.pc .ph{border-radius:8px;overflow:hidden;aspect-ratio:1;border:1px solid #0002}
-.pc .ph{aspect-ratio:4/3!important;display:grid;place-items:center;background:var(--c);border:0!important}
-.pc .ph span{font:800 clamp(56px,11vw,96px)/1 'Bodoni Moda',serif;color:#fbfaf6}
-.av{display:inline-grid;place-items:center;border-radius:50%;background:var(--c);color:#fbfaf6;font:800 18px/1 'Bodoni Moda',serif;flex:none}
-.pc .nm{font:800 22px/1.1 'Bodoni Moda',serif;margin-top:8px}
-.pc .sc{font:800 clamp(34px,6vw,52px)/1 'Bodoni Moda',serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.wrap{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 110px) calc(env(safe-area-inset-left) + 16px)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font:800 34px/1 'Bodoni Moda',serif;margin:0}
+.menu{font-size:15px;color:#cfe0d6;min-height:44px;padding:0 12px;border:1px solid #ffffff30}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pc{background:var(--card);color:var(--ink);border-radius:18px;padding:14px 14px 12px;box-shadow:0 12px 26px #0006,0 2px 3px #0004;position:relative;overflow:hidden}
+.pc .top{display:flex;align-items:center;gap:10px}
+.av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font:800 20px/1 'Bodoni Moda',serif;flex:none}
+.pc .nm{font:700 20px/1 'Bodoni Moda',serif}
+.pc .sc{font:800 clamp(44px,13vw,64px)/1 'Bodoni Moda',serif;margin:14px 0 6px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .pc .sc.neg{color:var(--red)}
-.pc .rad{display:flex;justify-content:center;gap:5px;min-height:16px;margin-top:6px;flex-wrap:wrap}
-.pc .rad i{width:14px;height:14px;border:2px solid var(--ink);border-radius:50%}
-.pc .lead{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font:700 13px Figtree;padding:2px 8px;border-radius:20px}
-.pc .last{font-size:13px;color:var(--mut);min-height:20px}
-.panel{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(16px,3vw,26px);margin-top:26px;box-shadow:0 10px 30px #0006}
-.panel h2{font:800 28px/1.1 'Bodoni Moda',serif;margin:0 0 4px}
-.lab{font-weight:700;font-size:14px;margin:18px 0 8px;color:#3b3b38}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:#f1eee6;color:var(--ink);border:1px solid var(--line);padding:0 14px}
-.chip:hover{border-color:#bbb}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip small{font-weight:400;opacity:.65;margin-left:6px}
-.pchip{display:flex;align-items:center;gap:8px;padding:0 14px 0 4px}
-.pchip .av{width:36px;height:36px}
-.pts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.pts input[type=range]{flex:1 1 220px;accent-color:var(--red);height:44px}
-.big{font:800 40px/1 'Bodoni Moda',serif;font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
-.hint{color:var(--mut);font-size:14px}
-.step{width:44px;padding:0;background:#f1eee6;border:1px solid var(--line);font-size:22px;color:var(--ink)}
-.bon{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center}
-.bon .nm{font-weight:600}.bon .nm small{color:var(--mut);font-weight:400}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border-radius:0;background:#f7f5ef;color:var(--ink);padding:0 12px;min-width:48px;border:0;border-left:1px solid var(--line)}
-.seg button:first-child{border-left:0}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.seg button.pl[aria-pressed=true]{background:#1d6b4c}.seg button.mi[aria-pressed=true]{background:var(--red)}
-.ann{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;min-height:44px}
-.ann input{width:20px;height:20px;accent-color:var(--red)}
-.klop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.klop label{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}
-.klop .av{width:48px;height:48px;font-size:24px}
-.klop input{width:100%;max-width:90px;font:600 18px Figtree;text-align:center;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.prev{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.pv{display:flex;gap:14px;flex-wrap:wrap}
-.pv div{text-align:center;font-size:13px;color:var(--mut)}
-.pv b{display:block;font:800 26px/1.1 'Bodoni Moda',serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.pv b.neg{color:var(--red)}.pv b.zero{color:#c9c6bd}
-.note{font-size:14px;color:var(--mut);flex-basis:100%}
-.save{background:var(--red);color:#fff;font-size:17px;padding:0 26px;min-height:52px}
-.save:disabled{background:#d8d4ca;color:#888;cursor:not-allowed}
-details{margin-top:16px}summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px}
+.pc .foot{display:flex;justify-content:space-between;align-items:center;min-height:20px;font-size:13px;color:var(--mut)}
+.rad{display:flex;gap:4px}.rad i{width:13px;height:13px;border:2px solid var(--ink);border-radius:50%}
+.pc.lead::after{content:'';position:absolute;top:0;right:0;border:22px solid transparent;border-top-color:var(--red);border-right-color:var(--red)}
 .hist{margin-top:26px}
-.hist h2{font:800 28px/1.1 'Bodoni Moda',serif;margin:0 0 10px}
-.scroll{overflow-x:auto;border-radius:12px;background:#0006}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #ffffff18}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-th{font-size:13px;color:#cfe0d6;font-weight:600}
-td.neg{color:#ff9aa8}td.zero{color:#ffffff40}
-tfoot td{font-weight:700;border-bottom:0;border-top:2px solid #ffffff40}
-.del{min-height:32px;padding:0 10px;font-size:13px;background:transparent;color:#ffffffa0;border:1px solid #ffffff30}
-.empty{padding:22px;text-align:center;color:#cfe0d6}
-dialog{border:0;border-radius:14px;padding:22px;max-width:340px;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#000a}
-dialog p{margin:0 0 16px}
-dialog .row{display:flex;gap:8px;justify-content:flex-end}
-.dark{background:var(--ink);color:#fff}
+.hist h2{font:700 15px Figtree;color:#cfe0d6;margin:0 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,48px);align-items:center;gap:4px;padding:10px 4px;border-bottom:1px solid #ffffff17;font-variant-numeric:tabular-nums}
+.row .g{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .g small{display:block;font-weight:400;color:#a9c4b6;font-size:13px}
+.row span{text-align:right;font-weight:700}.row .neg{color:#ff9aa8}.row .z{color:#ffffff38}
+.row.hd{border:0;padding-bottom:0;font-size:13px;color:#a9c4b6}.row.hd span{font-weight:600}
+.empty{color:#a9c4b6;text-align:center;padding:30px 10px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);background:var(--red);color:#fff;font-size:18px;min-height:58px;padding:0 34px;border-radius:30px;box-shadow:0 10px 24px #0008}
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+dialog::backdrop{background:#000b}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:620px;max-height:92vh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px)}
+@media(prefers-reduced-motion:no-preference){dialog[open] .sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+.sh{display:flex;justify-content:space-between;align-items:center}
+.sh h3{font:800 26px/1 'Bodoni Moda',serif;margin:0}
+.x{background:var(--soft);width:44px;padding:0;font-size:20px}
+.lab{font-weight:700;font-size:14px;margin:18px 0 8px;color:#55524b}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.b{background:var(--soft);color:var(--ink);padding:0 6px;line-height:1.1}
+.b small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.b[aria-pressed=true]{background:var(--ink);color:#fff}.b[aria-pressed=true] small{color:#ffffffa0}
+.p{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;min-height:76px;font-size:14px}
+.p[aria-pressed=true] .av{box-shadow:0 0 0 3px #fff}
+.wl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wl .b{min-height:56px;font-size:18px}
+.wl .b.w[aria-pressed=true]{background:#1d6b4c}.wl .b.l[aria-pressed=true]{background:var(--red)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:#55524b}
+.bon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.seg{display:flex;background:var(--soft);border-radius:12px;overflow:hidden}
+.seg button{border-radius:0;min-width:50px;padding:0 10px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--red)}
+.kl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;font-size:14px}
+.kl label{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kl input{width:100%;font:700 20px Figtree;text-align:center;min-height:50px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.res{margin-top:20px;background:var(--soft);border-radius:16px;padding:12px}
+.res .pv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;font-size:13px;color:var(--mut)}
+.res b{display:block;font:800 24px/1.2 'Bodoni Moda',serif;color:var(--ink)}.res b.neg{color:var(--red)}.res b.z{color:#c9c6bd}
+.res .nt{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.save{width:100%;margin-top:12px;background:var(--red);color:#fff;font-size:18px;min-height:56px}
+.save:disabled{background:#dcd8ce;color:#8d8a82}
+.confirm .sheet{text-align:center}.confirm p{font-size:17px;margin:8px 0 16px}
+.confirm .btns{display:grid;gap:8px}
+.ghost{background:var(--soft);color:var(--ink)}.danger{background:var(--red);color:#fff}
 [hidden]{display:none!important}
-@media(max-width:700px){.pc .ph{aspect-ratio:2/1!important}.pc .ph span{font-size:52px}.pc .last{min-height:0}.players{grid-template-columns:repeat(2,minmax(0,1fr))}.klop{grid-template-columns:repeat(2,minmax(0,1fr))}.bon{grid-template-columns:minmax(0,1fr) auto}.bon .ann{grid-column:2}}
-@media(prefers-reduced-motion:no-preference){.pc .sc{transition:transform .25s}.pc.bump .sc{transform:scale(1.12)}}
+@media(min-width:620px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}.pc .sc{font-size:52px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1>Tarok <span>štetje</span></h1>
-  <div class="hd-btns"><button class="ghost" id="undo">Razveljavi zadnjo</button><button class="ghost" id="reset">Nova partija</button></div>
-</header>
-<section class="players" id="players"></section>
-
-<section class="panel" id="form">
-  <h2>Vpiši igro</h2>
-  <div class="lab">Igra</div><div class="chips" id="games"></div>
-  <div id="whoBox"><div class="lab">Kdo igra?</div><div class="chips" id="who"></div></div>
-  <div id="partBox"><div class="lab">Rufan kralj – partner</div><div class="chips" id="part"></div></div>
-  <div id="ptsBox"><div class="lab">Točke igralca (s partnerjem)</div>
-    <div class="pts"><button class="step" data-s="-1" aria-label="Manj">−</button><input type="range" id="pts" min="0" max="70" value="36"><button class="step" data-s="1" aria-label="Več">+</button><span class="big" id="ptsV">36</span></div>
-    <div class="hint" id="ptsH"></div></div>
-  <div id="okBox"><div class="lab">Rezultat</div><div class="chips"><button class="chip" data-ok="1">Uspel</button><button class="chip" data-ok="0">Padel</button></div></div>
-  <div id="klopBox"><div class="lab">Klop – točke vsakega igralca</div><div class="klop" id="klop"></div><div class="hint" id="klopH"></div></div>
-  <div id="bonBox"><div class="lab">Dodatki</div><div class="bon" id="bon"></div></div>
-  <details id="more"><summary>Kontra in mondfang</summary>
-    <div class="lab">Kontra (na igro)</div><div class="chips" id="kon"></div>
-    <div class="lab">Mondfang (−21) – komu so ujeli monda?</div><div class="chips" id="mond"></div>
-  </details>
-  <div class="prev"><div class="pv" id="pv"></div><button class="save" id="save" disabled>Zapiši</button><div class="note" id="note"></div></div>
-</section>
-
-<section class="hist"><h2>Zgodovina</h2><div class="scroll"><table><thead id="th"></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div></section>
+  <header><h1>Tarok</h1><button class="menu" id="menuBtn">Možnosti</button></header>
+  <section class="board" id="board"></section>
+  <section class="hist"><h2>Igre</h2><div id="hist"></div></section>
 </div>
-<dialog id="dlg"><p id="dlgT"></p><div class="row"><button class="chip" id="dlgN">Prekliči</button><button class="dark" id="dlgY">Da</button></div></dialog>
+<button class="fab" id="newBtn">+ Nova igra</button>
+
+<dialog id="dlg"><div class="sheet">
+  <div class="sh"><h3>Nova igra</h3><button class="x" data-close aria-label="Zapri">✕</button></div>
+  <div class="lab">Igra</div><div class="grid" id="games"></div>
+  <div id="sWho"><div class="lab">Kdo igra</div><div class="grid4" id="who"></div></div>
+  <div id="sPar"><div class="lab">S kom (rufan kralj)</div><div class="grid4" id="par"></div></div>
+  <div id="sWL"><div class="lab">Rezultat</div><div class="grid wl"><button class="b w" data-won="1">Zmagal</button><button class="b l" data-won="0">Padel</button></div></div>
+  <div id="sRaz"><div class="lab">Razlika</div><div class="grid4" id="raz"></div></div>
+  <div id="sKlop"><div class="lab">Klop – koliko točk je pobral vsak</div><div class="kl" id="kl"></div></div>
+  <details id="sMore"><summary>Dodatki, kontra, mondfang</summary>
+    <div class="bon" id="bon"></div>
+    <label class="chk"><input type="checkbox" id="ann">Dodatki so bili napovedani (×2)</label>
+    <div class="lab">Kontra</div><div class="grid4" id="kon"></div>
+    <div class="lab">Mondfang (−21)</div><div class="grid4" id="mond"></div>
+  </details>
+  <div class="res" id="res"><div class="pv" id="pv"></div><div class="nt" id="nt"></div></div>
+  <button class="save" id="save" disabled>Zapiši</button>
+</div></dialog>
+
+<dialog id="conf" class="confirm"><div class="sheet"><p id="confT"></p><div class="btns" id="confB"></div></div></dialog>
 
 <script>
 {
 const PL=[{n:'Piki',c:'#c41e3a'},{n:'Zver',c:'#141414'},{n:'Aljo',c:'#1d6b4c'},{n:'Timo',c:'#2a4d9b'}];
-const av=i=>`<span class="av" style="--c:${PL[i].c}">${PL[i].n[0]}</span>`;
 const G=[
  {n:'Tri',v:10,par:1,dif:1},{n:'Dva',v:20,par:1,dif:1},{n:'Ena',v:30,par:1,dif:1},
  {n:'Solo tri',v:40,dif:1},{n:'Solo dva',v:50,dif:1},{n:'Solo ena',v:60,dif:1},
  {n:'Berač',v:70,rad:1},{n:'Solo brez',v:80,dif:1,rad:1},{n:'Odprti berač',v:90,rad:1},
  {n:'Barvni valat',v:125,rad:1},{n:'Valat',v:500,rad:1},{n:'Klop',klop:1,rad:1}];
 const BON=[['Trula',10],['Kralji',10],['Pagat ultimo',25],['Kralj ultimo',10]];
-const KON=[[1,'Brez'],[2,'Kontra'],[4,'Rekontra'],[8,'Subkontra']];
-const KEY='tarok-stetje-v1';
+const KON=[[1,'Brez'],[2,'Kontra'],[4,'Re'],[8,'Sub']];
+const KEY='tarok-v2';
 const $=id=>document.getElementById(id);
-let rounds=[];
-try{rounds=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+let rounds=[];try{rounds=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(rounds))}catch(e){}};
-const blank=()=>({g:null,d:null,p:null,pts:36,ok:null,b:BON.map(()=>({w:0,a:false})),k:1,m:null,kl:['','','','']});
+const blank=()=>({g:null,d:null,p:null,won:null,raz:0,b:[0,0,0,0],a:false,k:1,m:null,kl:['','','','']});
 let f=blank();
-const r5=x=>Math.round(x/5)*5;
-const fmt=x=>x>0?'+'+x:String(x);
-const cls=x=>x<0?'neg':x===0?'zero':'';
+const r5=x=>Math.round(x/5)*5,fmt=x=>x>0?'+'+x:String(x),cl=x=>x<0?'neg':x===0?'z':'';
+const av=i=>`<span class="av" style="--c:${PL[i].c}">${PL[i].n[0]}</span>`;
 
 function score(r,rad){
-  const g=G[r.g],d=[0,0,0,0];let won=null,note='';
-  if(g.klop){
-    const p=r.kl.map(Number);
-    const over=p.findIndex(x=>x>35);
-    if(over>=0){d[over]=-70;note=PL[over].n+' čez 35 → −70'}
-    else{p.forEach((x,i)=>{d[i]=x===0?70:-r5(x)});note='vsak dobi minus svoje točke, 0 točk = +70'}
-    return {d,won,note};
-  }
-  let s;
-  if(g.dif){
-    won=r.pts>35;const raz=r5(Math.abs(r.pts-35));
-    s=(g.v+raz)*(won?1:-1)*r.k;
-    note=`${g.v} + razlika ${raz}`+(r.k>1?` ×${r.k}`:'');
-    r.b.forEach((b,i)=>{if(b.w){const v=BON[i][1]*(b.a?2:1)*b.w;s+=v;note+=`, ${BON[i][0].toLowerCase()} ${fmt(v)}`}});
-  }else{won=!!r.ok;s=g.v*(won?1:-1)*r.k;note=String(g.v)+(r.k>1?` ×${r.k}`:'')}
-  if(rad[r.d]>0){s*=2;note+=', radelc ×2'}
-  d[r.d]+=s;
-  if(g.par&&r.p!=null&&r.p!==r.d)d[r.p]+=s;
-  if(r.m!=null){d[r.m]-=21;note+=`, mondfang ${PL[r.m].n} −21`}
-  return {d,won,note};
+  const g=G[r.g],d=[0,0,0,0];let note='';
+  if(g.klop){const p=r.kl.map(Number),o=p.findIndex(x=>x>35);
+    if(o>=0){d[o]=-70;note=PL[o].n+' čez 35 → −70'}else{p.forEach((x,i)=>d[i]=x===0?70:-r5(x));note='minus pobrane točke · 0 točk = +70'}
+    return {d,note}}
+  let s=(g.v+(g.dif?r.raz:0))*(r.won?1:-1)*r.k;
+  note=g.dif?`${g.v} + razlika ${r.raz}`:`${g.v}`;if(r.k>1)note+=` × ${r.k}`;
+  r.b.forEach((w,i)=>{if(w){const v=BON[i][1]*(r.a?2:1)*w;s+=v;note+=` · ${BON[i][0].toLowerCase()} ${fmt(v)}`}});
+  if(rad[r.d]>0){s*=2;note+=' · radelc ×2'}
+  d[r.d]+=s;if(g.par&&r.p!=null&&r.p!==r.d)d[r.p]+=s;
+  if(r.m!=null){d[r.m]-=21;note+=` · mondfang ${PL[r.m].n}`}
+  return {d,note}
 }
 function replay(){
   const tot=[0,0,0,0];let rad=[0,0,0,0];const rows=[];
-  for(const r of rounds){
-    const o=score(r,rad);o.d.forEach((x,i)=>tot[i]+=x);
-    if(r.d!=null&&rad[r.d]>0&&o.won)rad[r.d]--;
-    if(G[r.g].rad)rad=rad.map(x=>x+1);
-    rows.push({r,d:o.d,note:o.note,won:o.won});
-  }
-  return {tot,rad,rows};
+  for(const r of rounds){const o=score(r,rad);o.d.forEach((x,i)=>tot[i]+=x);
+    if(r.d!=null&&rad[r.d]>0&&r.won)rad[r.d]--;
+    if(G[r.g].rad)rad=rad.map(x=>x+1);rows.push({r,d:o.d})}
+  return {tot,rad,rows}
 }
-function complete(){
-  if(f.g==null)return false;const g=G[f.g];
+const ready=()=>{if(f.g==null)return false;const g=G[f.g];
   if(g.klop)return f.kl.every(x=>x!==''&&!isNaN(x));
-  if(f.d==null)return false;
-  if(g.par&&f.p==null)return false;
-  if(!g.dif&&f.ok==null)return false;
-  return true;
-}
-const pchip=(i,sel,attr)=>`<button class="chip pchip" ${attr}="${i}" aria-pressed="${sel}">${av(i)}${PL[i].n}</button>`;
+  return f.d!=null&&(!g.par||f.p!=null)&&f.won!=null};
 
-function render(){
-  const {tot,rad,rows}=replay();
-  const mx=Math.max(...tot),lead=rounds.length&&tot.filter(t=>t===mx).length===1?tot.indexOf(mx):-1;
-  const lastD=rows.length?rows[rows.length-1].d:null;
-  $('players').innerHTML=PL.map((p,i)=>`<article class="pc"><div class="ph" style="--c:${p.c}"><span>${p.n[0]}</span></div>${i===lead?'<span class="lead">Vodi</span>':''}<div class="nm">${p.n}</div><div class="sc ${tot[i]<0?'neg':''}">${tot[i]}</div><div class="last">${lastD&&lastD[i]?'zadnja '+fmt(lastD[i]):'&nbsp;'}</div><div class="rad" title="Radelci">${'<i></i>'.repeat(rad[i])}</div></article>`).join('');
-  const g=f.g!=null?G[f.g]:null;
-  $('games').innerHTML=G.map((x,i)=>`<button class="chip" data-g="${i}" aria-pressed="${f.g===i}">${x.n}${x.v?`<small>${x.v}</small>`:''}</button>`).join('');
-  const show=(id,on)=>{$(id).hidden=!on};
-  show('whoBox',g&&!g.klop);show('partBox',g&&g.par);show('ptsBox',g&&g.dif);show('okBox',g&&!g.dif&&!g.klop);
-  show('klopBox',g&&g.klop);show('bonBox',g&&g.dif);show('more',g&&!g.klop);
-  $('who').innerHTML=PL.map((_,i)=>pchip(i,f.d===i,'data-d')).join('');
-  $('part').innerHTML=PL.map((_,i)=>i===f.d?`<button class="chip" data-p="${i}" aria-pressed="${f.p===i}">Sam (svoj kralj)</button>`:pchip(i,f.p===i,'data-p')).join('');
-  $('pts').value=f.pts;$('ptsV').textContent=f.pts;
-  const raz=r5(Math.abs(f.pts-35));
-  $('ptsH').textContent=(f.pts>35?'Zmaga':'Poraz')+` · razlika ${raz}`+(f.pts===35?' (35 je še poraz)':'');
-  document.querySelectorAll('[data-ok]').forEach(b=>b.setAttribute('aria-pressed',String(f.ok===+b.dataset.ok)));
-  $('bon').innerHTML=BON.map((b,i)=>`<div class="nm">${b[0]} <small>${b[1]}</small></div><div class="seg">${[[0,'—',''],[1,'Mi','pl'],[-1,'Oni','mi']].map(([w,t,c])=>`<button class="${c}" data-b="${i}" data-w="${w}" aria-pressed="${f.b[i].w===w}">${t}</button>`).join('')}</div><label class="ann"><input type="checkbox" data-a="${i}" ${f.b[i].a?'checked':''}>napovedano</label>`).join('');
-  $('kon').innerHTML=KON.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${f.k===k}">${t}</button>`).join('');
-  $('mond').innerHTML=`<button class="chip" data-m="" aria-pressed="${f.m==null}">Nihče</button>`+PL.map((_,i)=>pchip(i,f.m===i,'data-m')).join('');
-  if(g&&g.klop&&!$('klop').children.length)$('klop').innerHTML=PL.map((p,i)=>`<label>${av(i)}${p.n}<input type="number" inputmode="numeric" min="0" max="70" data-kl="${i}" value="${f.kl[i]}"></label>`).join('');
-  if(!(g&&g.klop))$('klop').innerHTML='';
-  if(g&&g.klop){const s=f.kl.reduce((a,x)=>a+(+x||0),0);$('klopH').textContent=`Skupaj ${s} / 70`+(s!==70&&f.kl.every(x=>x!=='')?' – preveri štetje':'')+'. 0 točk = +70, čez 35 = −70.'}
-  const ok=complete();$('save').disabled=!ok;
-  if(ok){const o=score(f,rad);$('pv').innerHTML=PL.map((p,i)=>`<div><b class="${cls(o.d[i])}">${o.d[i]?fmt(o.d[i]):'0'}</b>${p.n}</div>`).join('');
-    $('note').textContent=(o.won===null?'':o.won?'Igra uspela. ':'Igra padla. ')+o.note+(g.rad?' · vsi dobijo radelc':'');}
-  else{$('pv').innerHTML='';$('note').textContent=g?'Izpolni še manjkajoče.':'Izberi igro.'}
-  $('th').innerHTML=`<tr><th>#</th><th>Igra</th>${PL.map(p=>`<th>${p.n}</th>`).join('')}<th></th></tr>`;
-  $('tb').innerHTML=rows.length?rows.map((x,j)=>{const r=x.r,gg=G[r.g];const who=gg.klop?'':` – ${PL[r.d].n}${gg.par&&r.p!=null&&r.p!==r.d?' + '+PL[r.p].n:''}`;
-    return `<tr><td>${j+1}</td><td>${gg.n}${who}</td>${x.d.map(v=>`<td class="${cls(v)}">${v?fmt(v):'·'}</td>`).join('')}<td><button class="del" data-del="${j}">Briši</button></td></tr>`}).reverse().join('')
-    :`<tr><td colspan="7" class="empty">Še nobene igre. Izberi igro zgoraj.</td></tr>`;
-  $('tf').innerHTML=rows.length?`<tr><td></td><td>Skupaj</td>${tot.map(t=>`<td class="${t<0?'neg':''}">${t}</td>`).join('')}<td></td></tr>`:'';
+function board(){
+  const {tot,rad,rows}=replay(),mx=Math.max(...tot);
+  const lead=rows.length&&tot.filter(t=>t===mx).length===1?tot.indexOf(mx):-1,last=rows.length?rows[rows.length-1].d:null;
+  $('board').innerHTML=PL.map((p,i)=>`<article class="pc${i===lead?' lead':''}"><div class="top">${av(i)}<span class="nm">${p.n}</span></div><div class="sc ${tot[i]<0?'neg':''}">${tot[i]}</div><div class="foot"><span>${last&&last[i]?fmt(last[i]):''}</span><span class="rad">${'<i></i>'.repeat(rad[i])}</span></div></article>`).join('');
+  $('hist').innerHTML=rows.length?`<div class="row hd"><div></div>${PL.map(p=>`<span>${p.n}</span>`).join('')}</div>`+rows.map((x,j)=>{const r=x.r,g=G[r.g];
+    const who=g.klop?'vsi':PL[r.d].n+(g.par&&r.p!==r.d?' + '+PL[r.p].n:' sam')+(r.won?'':' · padel');
+    return `<div class="row"><div class="g">${j+1}. ${g.n}<small>${who}</small></div>${x.d.map(v=>`<span class="${cl(v)}">${v?fmt(v):'·'}</span>`).join('')}</div>`}).reverse().join('')
+    :'<div class="empty">Še nobene igre. Tapni »Nova igra«.</div>';
+  return rad
 }
-function ask(t,cb){$('dlgT').textContent=t;const d=$('dlg');d.showModal();$('dlgY').onclick=()=>{d.close();cb()};$('dlgN').onclick=()=>d.close()}
+function sheet(){
+  const g=f.g!=null?G[f.g]:null,rad=replay().rad,hide=(id,h)=>$(id).hidden=h;
+  $('games').innerHTML=G.map((x,i)=>`<button class="b" data-g="${i}" aria-pressed="${f.g===i}">${x.n}${x.v?`<small>${x.v}</small>`:''}</button>`).join('');
+  hide('sWho',!g||g.klop);hide('sPar',!g||!g.par||f.d==null);hide('sWL',!g||g.klop);hide('sRaz',!g||!g.dif);hide('sKlop',!g||!g.klop);hide('sMore',!g||g.klop);
+  $('who').innerHTML=PL.map((p,i)=>`<button class="b p" data-d="${i}" aria-pressed="${f.d===i}">${av(i)}${p.n}${rad[i]?' ◦':''}</button>`).join('');
+  $('par').innerHTML=PL.map((p,i)=>`<button class="b p" data-p="${i}" aria-pressed="${f.p===i}">${av(i)}${i===f.d?'Sam':p.n}</button>`).join('');
+  document.querySelectorAll('[data-won]').forEach(b=>b.setAttribute('aria-pressed',String(f.won===!!+b.dataset.won)));
+  $('raz').innerHTML=[0,5,10,15,20,25,30,35].map(v=>`<button class="b" data-raz="${v}" aria-pressed="${f.raz===v}">${v}</button>`).join('');
+  if(g&&g.klop&&!$('kl').children.length)$('kl').innerHTML=PL.map((p,i)=>`<label>${av(i)}${p.n}<input type="number" inputmode="numeric" min="0" max="70" data-kl="${i}"></label>`).join('');
+  if(!g||!g.klop)$('kl').innerHTML='';
+  $('bon').innerHTML=BON.map((b,i)=>`<span>${b[0]} <small style="color:var(--mut)">${b[1]}</small></span><div class="seg">${[[0,'—'],[1,'Mi'],[-1,'Oni']].map(([w,t])=>`<button data-b="${i}" data-w="${w}" aria-pressed="${f.b[i]===w}">${t}</button>`).join('')}</div>`).join('');
+  $('ann').checked=f.a;
+  $('kon').innerHTML=KON.map(([k,t])=>`<button class="b" data-k="${k}" aria-pressed="${f.k===k}">${t}</button>`).join('');
+  $('mond').innerHTML=`<button class="b" data-m="" aria-pressed="${f.m==null}">Nihče</button>`+PL.map((p,i)=>i===f.d?'':`<button class="b" data-m="${i}" aria-pressed="${f.m===i}">${p.n}</button>`).join('');
+  const ok=ready();$('save').disabled=!ok;$('res').hidden=!ok;
+  if(ok){const o=score(f,rad);$('pv').innerHTML=PL.map((p,i)=>`<div><b class="${cl(o.d[i])}">${o.d[i]?fmt(o.d[i]):'0'}</b>${p.n}</div>`).join('');
+    $('nt').textContent=o.note+(g.rad?' · vsi dobijo radelc':'')}
+}
+function render(){board();if($('dlg').open)sheet()}
+function ask(t,btns){$('confT').textContent=t;$('confB').innerHTML=btns.map((b,i)=>`<button class="${b[2]||'ghost'}" data-ci="${i}">${b[0]}</button>`).join('')+'<button class="ghost" data-ci="-1">Prekliči</button>';
+  $('confB').onclick=e=>{const b=e.target.closest('[data-ci]');if(!b)return;$('conf').close();const i=+b.dataset.ci;if(i>=0)btns[i][1]()};$('conf').showModal()}
 
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.closest('dialog'))return;const ds=b.dataset;
-  if(ds.g!=null){const n=+ds.g;f.g=n;if(!G[n].par)f.p=null;if(G[n].klop)f.d=null}
-  else if(ds.d!=null){f.d=+ds.d}
-  else if(ds.p!=null)f.p=+ds.p;
-  else if(ds.ok!=null)f.ok=+ds.ok;
-  else if(ds.b!=null)f.b[+ds.b].w=+ds.w;
-  else if(ds.k!=null)f.k=+ds.k;
-  else if(ds.m!=null)f.m=ds.m===''?null:+ds.m;
-  else if(ds.s!=null)f.pts=Math.max(0,Math.min(70,f.pts+ +ds.s));
-  else if(ds.del!=null){const j=+ds.del;ask(`Izbrišem igro #${j+1}?`,()=>{rounds.splice(j,1);store();render()});return}
+$('newBtn').onclick=()=>{f=blank();$('kl').innerHTML='';$('sMore').open=false;$('dlg').showModal();sheet();$('dlg').querySelector('.sheet').scrollTop=0};
+$('dlg').addEventListener('click',e=>{
+  if(e.target===$('dlg')||e.target.closest('[data-close]')){$('dlg').close();return}
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.g!=null){f.g=+s.g;if(G[f.g].klop){f.d=null;f.p=null}}
+  else if(s.d!=null){f.d=+s.d;if(f.m===f.d)f.m=null}
+  else if(s.p!=null)f.p=+s.p;
+  else if(s.won!=null)f.won=!!+s.won;
+  else if(s.raz!=null)f.raz=+s.raz;
+  else if(s.b!=null)f.b[+s.b]=+s.w;
+  else if(s.k!=null)f.k=+s.k;
+  else if(s.m!=null)f.m=s.m===''?null:+s.m;
   else return;
-  render();
+  sheet();
 });
-document.addEventListener('input',e=>{
-  const t=e.target;
-  if(t.id==='pts'){f.pts=+t.value;render()}
-  else if(t.dataset.a!=null){f.b[+t.dataset.a].a=t.checked;render()}
-  else if(t.dataset.kl!=null){f.kl[+t.dataset.kl]=t.value;render()}
-});
-$('save').onclick=()=>{if(!complete())return;const r=JSON.parse(JSON.stringify(f));rounds.push(r);store();
-  const keep=f.g;f=blank();f.g=keep;$('klop').innerHTML='';render();
-  document.querySelectorAll('.pc').forEach(c=>{c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),300)});};
-$('undo').onclick=()=>{if(rounds.length)ask('Razveljavim zadnjo igro?',()=>{rounds.pop();store();render()})};
-$('reset').onclick=()=>ask('Začnem novo partijo? Vsi rezultati se pobrišejo.',()=>{rounds=[];store();f=blank();$('klop').innerHTML='';render()});
+$('dlg').addEventListener('input',e=>{const t=e.target;if(t.id==='ann')f.a=t.checked;else if(t.dataset.kl!=null)f.kl[+t.dataset.kl]=t.value;sheet()});
+$('save').onclick=()=>{if(!ready())return;rounds.push(JSON.parse(JSON.stringify(f)));store();$('dlg').close();render()};
+$('menuBtn').onclick=()=>ask('Kaj želiš narediti?',[
+  ['Razveljavi zadnjo igro',()=>{rounds.pop();store();render()}],
+  ['Nova partija (vse na 0)',()=>{rounds=[];store();render()},'danger']]);
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
